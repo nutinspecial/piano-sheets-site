@@ -64,6 +64,15 @@ export function linkArranger(entry: ScoreEntry, link: string): string | null {
   return arranger(entry);
 }
 
+// Hand-written captions for links the parser can't describe on its own, such as
+// a piece with our own sheet, a PDF copy of it, and the arrangement it came from.
+// A caption replaces the "Arranged by" and "Part N" lines for that link.
+export const LINK_NOTES: Record<string, string> = {
+  "https://musescore.com/user/74968081/scores/41140134": "Piano arrangement by Big Piano Small Piano",
+  "https://bigpianosmallpiano.gumroad.com/l/ofuvrw":    "Same sheet as a PDF. Free, or pay what you want",
+  "https://musescore.com/user/79315105/scores/37518569": "Original orchestral arrangement by WaragonSom",
+};
+
 export function linkLabel(url: string): string {
   if (url.includes("drive.google.com")) return "Google Drive";
   if (url.includes("gumroad.com"))      return "Gumroad";

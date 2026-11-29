@@ -9,7 +9,7 @@ import ListenPlayer from "../../components/ListenPlayer.astro";
 import SceneHeader from "../../components/SceneHeader.astro";
 import { trackForPiece } from "../../lib/listen";
 import Layout from "../../layouts/Layout.astro";
-import { pieces, relatedPieces, linkArranger, orderedLinks, linkLabel, type Piece } from "../../lib/scores";
+import { pieces, relatedPieces, linkArranger, orderedLinks, linkLabel, LINK_NOTES, type Piece } from "../../lib/scores";
 
 export async function getStaticPaths() {
   return pieces.map((piece) => ({
@@ -109,8 +109,9 @@ const jsonLd = [
                 Download from {linkLabel(link)} ↗
               </a>
               <div class="text-sm text-ivory-muted sm:ml-auto sm:text-right">
-                {linkArranger(v, link) && <p>Arranged by {linkArranger(v, link)}</p>}
-                {(piece.versions.length > 1 || v.scoreLinks.length > 1) && (
+                {LINK_NOTES[link] && <p>{LINK_NOTES[link]}</p>}
+                {!LINK_NOTES[link] && linkArranger(v, link) && <p>Arranged by {linkArranger(v, link)}</p>}
+                {!LINK_NOTES[link] && (piece.versions.length > 1 || v.scoreLinks.length > 1) && (
                   <p class="text-xs">
                     {v.scoreLinks.length > 1 ? `Part ${i + 1} · ` : ""}from the {new Date(v.publishedAt).getFullYear()} cover
                   </p>
