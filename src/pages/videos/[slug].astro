@@ -7,6 +7,7 @@ import videos from "../../data/videos.json";
 import scores from "../../data/scores.json";
 import { pieceByVideoId, linkArranger, orderedLinks } from "../../lib/scores";
 import { videoRole, tracklist, collectionRegion } from "../../lib/videoPages";
+import { displayTitle } from "../../lib/titles";
 
 export async function getStaticPaths() {
   return videos.map((video) => ({
@@ -16,6 +17,7 @@ export async function getStaticPaths() {
 }
 
 const { video } = Astro.props;
+const title     = displayTitle(video.title);   // without the Short's hashtags
 
 // Find any scores associated with this video
 const videoScores = scores.filter((s) => s.videoId === video.videoId);
@@ -54,7 +56,7 @@ const watchUrl  = `https://www.youtube.com/watch?v=${video.videoId}`;
 const jsonLd = {
   "@context":     "https://schema.org",
   "@type":        "VideoObject",
-  "name":         video.title,
+  "name":         title,
   "description":  metaDescription,
   "thumbnailUrl": [video.thumbnail],
   "uploadDate":   video.publishedAt,
@@ -82,8 +84,8 @@ const jsonLd = {
 
 <Layout
   floatingCoffee={false}
-  title={`${video.title} | Big Piano Small Piano`}
-  description={metaDescription || `Watch ${video.title}, a piano cover by Big Piano Small Piano.`}
+  title={`${title} | Big Piano Small Piano`}
+  description={metaDescription || `Watch ${title}, a piano cover by Big Piano Small Piano.`}
   image={video.thumbnail || "/og-default.jpg"}
   type="video.other"
   canonical={scorePage ?? undefined}
@@ -99,7 +101,7 @@ const jsonLd = {
       <span>/</span>
       <a href="/#videos" class="hover:text-gold transition-colors">Videos</a>
       <span>/</span>
-      <span class="text-ivory/60 truncate max-w-xs">{video.title}</span>
+      <span class="text-ivory/60 truncate max-w-xs">{title}</span>
     </nav>
   </div>
 
@@ -109,7 +111,7 @@ const jsonLd = {
     <!-- Title block -->
     <header class="mb-8">
       <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-ivory leading-tight mb-3">
-        {video.title}
+        {title}
       </h1>
       <div class="flex flex-wrap items-center gap-4 text-sm text-ivory-muted">
         <time datetime={video.publishedAt}>{displayDate}</time>
@@ -132,7 +134,7 @@ const jsonLd = {
     <div class="relative aspect-video w-full rounded-xl overflow-hidden border border-surface-border shadow-card mb-10">
       <iframe
         src={embedUrl}
-        title={video.title}
+        title={title}
         class="absolute inset-0 w-full h-full"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowfullscreen
@@ -265,7 +267,7 @@ const jsonLd = {
               <div class="aspect-video overflow-hidden">
                 <img
                   src={v.thumbnail}
-                  alt={v.title}
+                  alt={displayTitle(v.title)}
                   width="320" height="180"
                   class="w-full h-full object-cover motion-safe:group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
@@ -273,7 +275,7 @@ const jsonLd = {
               </div>
             )}
             <p class="p-3 text-sm font-display text-ivory/80 group-hover:text-gold transition-colors line-clamp-2 leading-snug">
-              {v.title}
+              {displayTitle(v.title)}
             </p>
           </a>
         ))}
