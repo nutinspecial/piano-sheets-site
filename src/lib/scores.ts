@@ -6,6 +6,7 @@
 import scores from "../data/scores.json";
 import videos from "../data/videos.json";
 import { trackForPiece } from "./listen";
+import { displayTitle } from "./titles";
 
 export type ScoreEntry = (typeof scores)[number];
 
@@ -147,8 +148,11 @@ function buildPieces(): Piece[] {
   const sorted = [...scores].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
   for (const entry of sorted) {
-    const name = pieceName(entry.title);
-    const slug = slugify(name) || entry.slug;
+    // The slug keeps the old cleaning so no score page moves; only the
+    // name shown on the page drops a Short's hashtags.
+    const raw  = pieceName(entry.title);
+    const name = displayTitle(raw);
+    const slug = slugify(raw) || entry.slug;
     const existing = bySlug.get(slug);
     if (existing) {
       existing.versions.push(entry);

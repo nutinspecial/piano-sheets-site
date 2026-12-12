@@ -7,6 +7,7 @@ import videos from "../data/videos.json";
 import scores from "../data/scores.json";
 import tracks from "../data/tracks.json";
 import { pieceByVideoId } from "../lib/scores";
+import { displayTitle } from "../lib/titles";
 
 // Format ISO 8601 duration (PT4M33S) into "4:33"
 function formatDuration(iso: string): string {
@@ -115,7 +116,7 @@ const latestPiece   = latestVideo && pieceByVideoId.get(latestVideo.videoId);
           <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ivory group-hover:text-gold transition-colors leading-snug">
             <!-- Stretched link: the whole card opens the video page -->
             <a href={`/videos/${latestVideo.slug}/`} class="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-gold">
-              {latestVideo.title}
+              {displayTitle(latestVideo.title)}
             </a>
           </h2>
           <p class="text-ivory-muted text-sm">{formatDate(latestVideo.publishedAt)}</p>
@@ -138,7 +139,7 @@ const latestPiece   = latestVideo && pieceByVideoId.get(latestVideo.videoId);
         {latestVideo.thumbnail && (
           <img
             src={latestVideo.thumbnail}
-            alt={latestVideo.title}
+            alt={displayTitle(latestVideo.title)}
             width="320" height="180"
             class="w-full sm:w-72 aspect-video object-cover rounded-lg border border-surface-border group-hover:border-gold/30 transition-colors"
             loading="eager"
@@ -218,7 +219,7 @@ const latestPiece   = latestVideo && pieceByVideoId.get(latestVideo.videoId);
           <!-- Card body -->
           <div class="p-4 flex flex-col flex-1 gap-2">
             <a href={`/videos/${video.slug}/`} class="font-display font-semibold text-ivory group-hover:text-gold transition-colors leading-snug line-clamp-2">
-              {video.title}
+              {displayTitle(video.title)}
             </a>
             <p class="text-ivory-muted text-xs mt-auto">{formatDate(video.publishedAt)}</p>
             {video.viewCount > 0 && (

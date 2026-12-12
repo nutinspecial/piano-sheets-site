@@ -7,6 +7,7 @@ import SceneHeader from "../components/SceneHeader.astro";
 import Layout from "../layouts/Layout.astro";
 import scores from "../data/scores.json";
 import { pieceByVideoId, linkArranger, orderedLinks, linkLabel } from "../lib/scores";
+import { displayTitle } from "../lib/titles";
 
 const totalScores  = scores.reduce((n, s) => n + s.scoreLinks.length, 0);
 const totalSongs   = scores.length;
@@ -15,7 +16,8 @@ const totalSongs   = scores.length;
 const scoreRows = scores.flatMap((s) =>
   orderedLinks(s).map((link: string, i: number) => ({
     videoId:     s.videoId,
-    title:       s.title,
+    title:       displayTitle(s.title),
+    search:      s.title.toLowerCase(),   // full YouTube title, so a hashtag still finds it
     pageSlug:    pieceByVideoId.get(s.videoId)!.slug,
     thumbnail:   s.thumbnail,
     link,
@@ -37,7 +39,7 @@ const jsonLd = {
   },
   "hasPart": scores.slice(0, 10).map((s) => ({
     "@type":       "MusicComposition",
-    "name":        s.title,
+    "name":        displayTitle(s.title),
     "url":         `https://bigpianosmallpiano.com/scores/${pieceByVideoId.get(s.videoId)!.slug}`,
   })),
 };
@@ -119,7 +121,7 @@ const jsonLd = {
           {scoreRows.map((row, i) => (
             <tr
               class="score-row border-b border-surface-border/50 hover:bg-surface-raised/60 transition-colors"
-              data-title={row.title.toLowerCase()}
+              data-title={row.search}
             >
               <!-- Song title -->
               <td class="px-5 py-3.5">
@@ -165,7 +167,7 @@ const jsonLd = {
       {scoreRows.map((row) => (
         <div
           class="score-card bg-surface border border-surface-border rounded-xl p-4 space-y-2"
-          data-title={row.title.toLowerCase()}
+          data-title={row.search}
         >
           <a href={`/scores/${row.pageSlug}/`} class="font-display text-ivory/90 hover:text-gold transition-colors leading-snug block">
             {row.title}
