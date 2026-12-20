@@ -97,3 +97,6 @@
   (the 10 .wav keys re-encoded as WAV). Limiter touches at most 0.26 s per track.
 - Uploaded under the same R2 keys. Originals in r2-upload/loudness-backup-2026-12-20,
   outputs + logs in r2-upload/loudness-limited-2026-12-20. Previews and envelopes unchanged.
+- ROLLED BACK same day: user heard Gladsome Ramble as distorted; 101 of 107 tracks had >3 dB limiter cuts.
+  All 107 originals re-uploaded from r2-upload/loudness-backup-2026-12-20 (spot checks byte-identical).
+  Lesson: no limiter on piano boosts of 3+ dB; plain gain up to the peak headroom only.
