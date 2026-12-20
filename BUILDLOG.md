@@ -89,3 +89,11 @@
   32 had headroom; raised with plain gain toward -16 LUFS, capped at -1 dBTP, re-encoded 320k, same R2
   keys (loudness_measure.py, loudness_raise.py; originals in r2-upload/loudness-backup-2026-10-26).
   The other tracks already peak near 0 dB, so they can only get louder with a limiter (not done).
+
+## Loudness pass 2: limiter (2026-12-20)
+
+- User approved the 4 Nov limiter samples. Measured all 196 live tracks: 107 below -17.5 LUFS.
+- loudness_limit.py on all 107: gain to -16 LUFS, 4x oversampled alimiter at -1.2 dB, MP3 320k
+  (the 10 .wav keys re-encoded as WAV). Limiter touches at most 0.26 s per track.
+- Uploaded under the same R2 keys. Originals in r2-upload/loudness-backup-2026-12-20,
+  outputs + logs in r2-upload/loudness-limited-2026-12-20. Previews and envelopes unchanged.
